@@ -103,13 +103,13 @@ const DEFAULT_CONFIG = {
   sd_years_congregation: '100 Years of Congregation',
   sd_desc: 'For over 75 dedicated years, the Sisters of the Destitute (SD) have been an integral spiritual pillar of St. Thomas Church Chempu. Formed nearly 100 years ago (1927) by Venerable Fr. Varghese Payyappilly with the charism of compassionate love for the poor and marginalized, the SD Sisters in Chempu tirelessly serve our parish community through nursery education (Carmel Nursery), Sunday catechism, home visitations of the sick and elderly, liturgical altar service, and continual Eucharistic adoration.',
 
-  // 6.6. Filial Church: St. Mary's Church Chemmanakary (Holyland)
+  // 6.6. Filial Church: St. Mary's Church Chemmanakary (Maryland)
   chemmanakary_img: 'assets/images/st_mary_chemmanakary_church.jpg',
-  chemmanakary_title: "St. Mary's Church, Chemmanakary (Holyland)",
-  chemmanakary_malayalam: "St. Mary's Church, Chemmanakary (Holyland)",
+  chemmanakary_title: "St. Mary's Church, Chemmanakary (Maryland)",
+  chemmanakary_malayalam: "St. Mary's Church, Chemmanakary (Maryland)",
   chemmanakary_badge1: 'Filial Church',
   chemmanakary_badge2: 'Chemmanakary, Chempu',
-  chemmanakary_desc: "Situated along the serene Chemmanakary backwaters, St. Mary's Church, Chemmanakary (Holyland) is a revered filial church and sacred pilgrimage center under the parental parish and pastoral care of St. Thomas Syro-Malabar Church, Chempu. Under the direct pastoral guidance of the Chempu parish vicar, the church ministers to the spiritual life of the Chemmanakary community with Holy Qurbana, Marian devotions, and the solemn celebration of its annual parish feast.",
+  chemmanakary_desc: "Situated along the serene Chemmanakary backwaters, St. Mary's Church, Chemmanakary (Maryland) is a revered filial church and sacred pilgrimage center under the parental parish and pastoral care of St. Thomas Syro-Malabar Church, Chempu. Under the direct pastoral guidance of the Chempu parish vicar, the church ministers to the spiritual life of the Chemmanakary community with Holy Qurbana, Marian devotions, and the solemn celebration of its annual parish feast.",
 
   // 6.7. Parish Institutions & Facilities
   inst_school_img: 'assets/images/st_thomas_lp_school.jpg',
