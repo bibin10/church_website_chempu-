@@ -572,9 +572,9 @@ document.addEventListener('DOMContentLoaded', () => {
   const DEFAULT_FEASTS = [
     {
       month: 'Jan',
-      day: 'Sun*',
+      day: '20',
       title: 'Feast of St. Sebastian (അമ്പു തിരുനാൾ)',
-      desc: 'Celebrated on the Sunday following January 20th. Features the solemn Ambu Pradakshinam (arrow procession) traversing all 12 parish ward units, followed by solemn Holy Mass in the morning.'
+      desc: 'Celebrated on January 20th. Features the solemn Ambu Pradakshinam (arrow procession) traversing all 12 parish ward units, followed by solemn Holy Mass in the morning.'
     },
     {
       month: 'Mar',
@@ -590,8 +590,14 @@ document.addEventListener('DOMContentLoaded', () => {
     },
     {
       month: 'Dec',
+      day: '21-22',
+      title: 'St. Thomas Kochuthirunal',
+      desc: 'Commemorating the martyrdom of our heavenly patron Apostle St. Thomas with solemn liturgical prayers, Holy Qurbana, and parish devotion.'
+    },
+    {
+      month: 'Dec',
       day: '25',
-      title: 'Christmas (Feast of Nativity)',
+      title: 'Christmas',
       desc: 'Midnight Holy Qurbana, Christmas carol visits across parish wards, and community joy.'
     }
   ];
@@ -661,10 +667,10 @@ document.addEventListener('DOMContentLoaded', () => {
   // =========================================================================
   const HIGHLIGHTS_KEY = 'st_thomas_feast_highlights';
   const DEFAULT_HIGHLIGHTS = [
-    'Solemn Kodiyettu Ceremony',
-    'Grand Evening Raza & Procession',
+    'Solemn Kodiyettu Ceremony followed by Holy Mass',
+    'Grand Vespers & Procession',
     'Melodious Liturgical Choir',
-    'Parish Nercha & Snehabhojanam'
+    'One Day Full Adoration'
   ];
 
   function resolveIconForKeyword(text) {
