@@ -86,7 +86,7 @@ const DEFAULT_ADMIN_CONFIG = {
   trustee2_malayalam: 'Parish Trustee',
   trustee2_role: 'Church Trustee',
   trustee2_phone: '+91 98957 94773',
-  trustee2_photo: 'assets/images/trustee2_avatar.svg',
+  trustee2_photo: 'assets/images/paul_thomas_kunnathu.jpg',
   trustee2_desc: 'Overseeing parish development projects, development initiatives, and community logistics.',
 
   vice_chairman_name: 'Siju Jose<br>Kandathil',
@@ -311,7 +311,7 @@ document.addEventListener('DOMContentLoaded', () => {
       setText('live_trustee2_role', cfg.trustee2_role, 'Church Trustee');
       setText('live_trustee2_desc', cfg.trustee2_desc || cfg.admin_trustees_desc, 'Overseeing parish development projects, development initiatives, and community logistics.');
       setContactPhone('live_trustee2_phone_wrap', 'live_trustee2_phone', cfg.trustee2_phone, '+91 94470 00000');
-      setImage('live_trustee2_photo', cfg.trustee2_photo, 'assets/images/trustee2_avatar.svg');
+      setImage('live_trustee2_photo', (cfg.trustee2_photo && !cfg.trustee2_photo.includes('trustee2_avatar.svg')) ? cfg.trustee2_photo : 'assets/images/paul_thomas_kunnathu.jpg', 'assets/images/paul_thomas_kunnathu.jpg');
 
       setHTML('live_vice_chairman_name', cfg.vice_chairman_name ? (cfg.vice_chairman_name.includes('<br>') ? cfg.vice_chairman_name : cfg.vice_chairman_name.replace('Kandathil', '<br>Kandathil')) : 'Siju Jose<br>Kandathil');
       setText('live_vice_chairman_malayalam', cfg.vice_chairman_malayalam, 'Family Units Vice Chairman');

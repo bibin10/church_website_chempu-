@@ -80,7 +80,7 @@ const DEFAULT_CONFIG = {
   trustee2_malayalam: 'Parish Trustee',
   trustee2_role: 'Church Trustee',
   trustee2_phone: '+91 98957 94773',
-  trustee2_photo: 'assets/images/trustee2_avatar.svg',
+  trustee2_photo: 'assets/images/paul_thomas_kunnathu.jpg',
   trustee2_desc: 'Overseeing parish development projects, development initiatives, and community logistics.',
 
   vice_chairman_name: 'Siju Jose Kandathil',

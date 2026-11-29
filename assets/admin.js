@@ -784,7 +784,7 @@ const DEFAULT_CONFIG = {
   trustee2_malayalam: 'Parish Trustee',
   trustee2_role: 'Church Trustee',
   trustee2_phone: '+91 98957 94773',
-  trustee2_photo: 'assets/images/trustee2_avatar.svg',
+  trustee2_photo: 'assets/images/paul_thomas_kunnathu.jpg',
   trustee2_desc: 'Overseeing parish development projects, development initiatives, and community logistics.',
 
   vice_chairman_name: 'Siju Jose Kandathil',
@@ -1424,7 +1424,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   setupLeaderImageUploader('vicarFileInput', 'vicarPhotoPreview', 'cfg_vicar_photo', 'resetVicarPhotoBtn', 'vicarCompressionNotice', 'assets/images/vicar_avatar.svg');
   setupLeaderImageUploader('trustee1FileInput', 'trustee1PhotoPreview', 'cfg_trustee1_photo', 'resetTrustee1PhotoBtn', 'trustee1CompressionNotice', 'assets/images/thomas_mathai_maniyela.jpg');
-  setupLeaderImageUploader('trustee2FileInput', 'trustee2PhotoPreview', 'cfg_trustee2_photo', 'resetTrustee2PhotoBtn', 'trustee2CompressionNotice', 'assets/images/trustee2_avatar.svg');
+  setupLeaderImageUploader('trustee2FileInput', 'trustee2PhotoPreview', 'cfg_trustee2_photo', 'resetTrustee2PhotoBtn', 'trustee2CompressionNotice', 'assets/images/paul_thomas_kunnathu.jpg');
   setupLeaderImageUploader('viceChairmanFileInput', 'viceChairmanPhotoPreview', 'cfg_vice_chairman_photo', 'resetViceChairmanPhotoBtn', 'viceChairmanCompressionNotice', 'assets/images/siju_jose_kandathil.jpg');
 
   // Community Establishments & Facilities Image Uploaders
