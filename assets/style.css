@@ -3754,6 +3754,8 @@ body.community-page .institution-card > div[style*="margin-top: auto"] i {
     height: 220px;
   }
   .filial-grand-image-wrap {
+    width: calc(100% - 2.4rem);
+    margin: 1.4rem auto 0 auto;
     aspect-ratio: 1024 / 812;
     height: auto;
     min-height: unset;
@@ -3764,6 +3766,12 @@ body.community-page .institution-card > div[style*="margin-top: auto"] i {
   }
   .filial-grand-content {
     padding: 2rem 1.6rem;
+  }
+}
+
+@media (max-width: 680px) {
+  .filial-image-overlay-badge {
+    display: none;
   }
 }
 
