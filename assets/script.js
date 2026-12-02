@@ -1128,6 +1128,17 @@ document.addEventListener('DOMContentLoaded', () => {
     if (prevBtn) prevBtn.style.display = vicars.length > 1 ? '' : 'none';
     if (nextBtn) nextBtn.style.display = vicars.length > 1 ? '' : 'none';
 
+    // Preload and pre-decode all vicar portraits so left/right navigation never flashes white
+    vicars.forEach(v => {
+      if (v && v.photo) {
+        const preImg = new Image();
+        preImg.src = v.photo;
+        if (typeof preImg.decode === 'function') {
+          preImg.decode().catch(() => {});
+        }
+      }
+    });
+
     // Default center card to Present Vicar (the last item)
     let activeIndex = vicars.length - 1;
 
@@ -1168,7 +1179,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         card.innerHTML = `
           <div class="vicar-photo-wrap">
-            <img src="${escapeHtml(photoUrl)}" alt="${escapeHtml(slot.data.name)}" loading="lazy" decoding="async">
+            <img src="${escapeHtml(photoUrl)}" alt="${escapeHtml(slot.data.name)}" loading="eager" decoding="sync">
             ${isCenter ? `<span class="vicar-center-badge ${badgeClass}"><i class="fas fa-cross"></i> ${badgeText}</span>` : ''}
           </div>
           <div class="vicar-details">
