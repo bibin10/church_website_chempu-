@@ -178,6 +178,7 @@ const FEASTS_KEY = 'st_thomas_parish_feasts';
 const HIGHLIGHTS_KEY = 'st_thomas_feast_highlights';
 const WINGS_KEY = 'st_thomas_pious_wings';
 const VICARS_KEY = 'st_thomas_former_vicars';
+const ASSISTANT_VICARS_KEY = 'st_thomas_assistant_vicars';
 const VOCATIONS_KEY = 'st_thomas_parish_vocations';
 const GALLERY_KEY = 'st_thomas_gallery';
 
@@ -2277,258 +2278,315 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // =========================================================================
-  // 6.3. FORMER PARISH VICARS MANAGER (Add, Edit, Delete, Reorder, Image Upload)
+  // 6.3 & 6.3B. VICARS & ASSISTANT VICARS MANAGER (Shared Helper)
   // =========================================================================
-  const vicarsTableBody = document.getElementById('vicarsTableBody');
-  const vicarEditorCard = document.getElementById('vicarEditorCard');
-  const vicarEditorTitle = document.getElementById('vicarEditorTitle');
-  const vicarEditIndex = document.getElementById('vicarEditIndex');
-  const vicarEditName = document.getElementById('vicarEditName');
-  const vicarEditYears = document.getElementById('vicarEditYears');
-  const vicarEditNote = document.getElementById('vicarEditNote');
-  const vicarEditPreview = document.getElementById('vicarEditPreview');
-  const vicarEditFileInput = document.getElementById('vicarEditFileInput');
-  const vicarEditPhotoVal = document.getElementById('vicarEditPhotoVal');
-  const openAddVicarModalBtn = document.getElementById('openAddVicarModalBtn');
-  const cancelVicarFormBtn = document.getElementById('cancelVicarFormBtn');
-  const cancelVicarEditorBtn = document.getElementById('cancelVicarEditorBtn');
-  const saveVicarItemBtn = document.getElementById('saveVicarItemBtn');
-  const resetVicarsBtn = document.getElementById('resetVicarsBtn');
-  const saveVicarsPanelBtn = document.getElementById('saveVicarsPanelBtn');
+  function createVicarListManager(cfg) {
+    const tableBody = document.getElementById(cfg.tableBodyId);
+    const editorCard = document.getElementById(cfg.editorCardId);
+    const editorTitle = document.getElementById(cfg.editorTitleId);
+    const editIndex = document.getElementById(cfg.editIndexId);
+    const editName = document.getElementById(cfg.editNameId);
+    const editYears = document.getElementById(cfg.editYearsId);
+    const editNote = document.getElementById(cfg.editNoteId);
+    const editPreview = document.getElementById(cfg.editPreviewId);
+    const editFileInput = document.getElementById(cfg.editFileInputId);
+    const editPhotoVal = document.getElementById(cfg.editPhotoValId);
+    const openAddBtn = document.getElementById(cfg.openAddBtnId);
+    const cancelFormBtn = document.getElementById(cfg.cancelFormBtnId);
+    const cancelEditorBtn = document.getElementById(cfg.cancelEditorBtnId);
+    const saveItemBtn = document.getElementById(cfg.saveItemBtnId);
+    const resetBtn = document.getElementById(cfg.resetBtnId);
+    const savePanelBtn = document.getElementById(cfg.savePanelBtnId);
 
-  let currentVicarItems = loadVicarItems();
-
-  function loadVicarItems() {
-    try {
-      const saved = localStorage.getItem(VICARS_KEY);
-      if (saved) {
-        const parsed = JSON.parse(saved);
-        if (Array.isArray(parsed) && parsed.length > 0) return parsed;
-      }
-    } catch (e) {
-      console.warn('Error reading vicars', e);
-    }
-    return JSON.parse(JSON.stringify(DEFAULT_FORMER_VICARS));
-  }
-
-  function persistVicarItems(items) {
-    currentVicarItems = items;
-    localStorage.setItem(VICARS_KEY, JSON.stringify(items));
-    renderVicarsTable();
-  }
-
-  function renderVicarsTable() {
-    if (!vicarsTableBody) return;
-    vicarsTableBody.innerHTML = '';
-
-    if (currentVicarItems.length === 0) {
-      vicarsTableBody.innerHTML = `
-        <tr>
-          <td colspan="7" style="text-align:center; padding:1.8rem; color:#94a3b8;">
-            No former vicars added yet. Click "Add Former Vicar" to create one.
-          </td>
-        </tr>
-      `;
-      return;
-    }
-
-    currentVicarItems.forEach((vic, idx) => {
-      const tr = document.createElement('tr');
-      const photoSrc = vic.photo || 'assets/images/vicar_avatar.svg';
-      tr.innerHTML = `
-        <td><span style="font-weight:700; color:#64748b;">#${idx + 1}</span></td>
-        <td style="text-align:center;">
-          <img src="${escapeHtml(photoSrc)}" alt="${escapeHtml(vic.name)}" style="width:40px; height:48px; border-radius:6px; object-fit:cover; border:1px solid #cbd5e1;">
-        </td>
-        <td>
-          <strong style="color:var(--admin-navy); font-size:0.95rem;">${escapeHtml(vic.name)}</strong>
-        </td>
-        <td>
-          <span style="display:inline-block; padding:0.25rem 0.6rem; border-radius:6px; background:#eff6ff; color:#1d4ed8; font-weight:700; font-size:0.85rem; border:1px solid #bfdbfe;">
-            ${escapeHtml(vic.years || 'Pastoral Term')}
-          </span>
-        </td>
-        <td>
-          <span style="color:#64748b; font-size:0.85rem;">${escapeHtml(vic.note || '—')}</span>
-        </td>
-        <td style="text-align:center;">
-          <button type="button" class="btn-icon-action move-vicar-up-btn" data-index="${idx}" ${idx === 0 ? 'disabled' : ''} title="Move Up">
-            <i class="fas fa-arrow-up"></i>
-          </button>
-          <button type="button" class="btn-icon-action move-vicar-down-btn" data-index="${idx}" ${idx === currentVicarItems.length - 1 ? 'disabled' : ''} title="Move Down" style="margin-left:4px;">
-            <i class="fas fa-arrow-down"></i>
-          </button>
-        </td>
-        <td style="text-align:center;">
-          <button type="button" class="btn-icon-action btn-icon-edit edit-vicar-btn" data-index="${idx}" title="Edit Vicar">
-            <i class="fas fa-edit"></i>
-          </button>
-          <button type="button" class="btn-icon-action btn-icon-delete delete-vicar-btn" data-index="${idx}" title="Delete Vicar" style="margin-left:4px;">
-            <i class="fas fa-trash-alt"></i>
-          </button>
-        </td>
-      `;
-      vicarsTableBody.appendChild(tr);
-    });
-
-    // Move Up
-    vicarsTableBody.querySelectorAll('.move-vicar-up-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const i = parseInt(btn.getAttribute('data-index'), 10);
-        if (i > 0) {
-          const temp = currentVicarItems[i];
-          currentVicarItems[i] = currentVicarItems[i - 1];
-          currentVicarItems[i - 1] = temp;
-          persistVicarItems(currentVicarItems);
-          triggerSaveNotice();
-        }
-      });
-    });
-
-    // Move Down
-    vicarsTableBody.querySelectorAll('.move-vicar-down-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const i = parseInt(btn.getAttribute('data-index'), 10);
-        if (i < currentVicarItems.length - 1) {
-          const temp = currentVicarItems[i];
-          currentVicarItems[i] = currentVicarItems[i + 1];
-          currentVicarItems[i + 1] = temp;
-          persistVicarItems(currentVicarItems);
-          triggerSaveNotice();
-        }
-      });
-    });
-
-    // Edit
-    vicarsTableBody.querySelectorAll('.edit-vicar-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const i = parseInt(btn.getAttribute('data-index'), 10);
-        const item = currentVicarItems[i];
-        if (item) {
-          vicarEditIndex.value = i;
-          vicarEditName.value = item.name || '';
-          vicarEditYears.value = item.years || '';
-          vicarEditNote.value = item.note || '';
-          vicarEditPhotoVal.value = item.photo || 'assets/images/vicar_avatar.svg';
-          if (vicarEditPreview) vicarEditPreview.src = item.photo || 'assets/images/vicar_avatar.svg';
-          if (vicarEditorTitle) vicarEditorTitle.innerHTML = '<i class="fas fa-edit" style="color:var(--admin-gold);"></i> Edit Former Vicar';
-          if (vicarEditorCard) vicarEditorCard.style.display = 'block';
-          vicarEditName.focus();
-        }
-      });
-    });
-
-    // Delete
-    vicarsTableBody.querySelectorAll('.delete-vicar-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const i = parseInt(btn.getAttribute('data-index'), 10);
-        const item = currentVicarItems[i];
-        if (confirm(`Remove "${item.name}" from former vicars list?`)) {
-          currentVicarItems.splice(i, 1);
-          persistVicarItems(currentVicarItems);
-          triggerSaveNotice();
-        }
-      });
-    });
-  }
-
-  // Vicar Image Uploader
-  if (vicarEditFileInput) {
-    vicarEditFileInput.addEventListener('change', async (e) => {
-      const file = e.target.files && e.target.files[0];
-      if (!file) return;
+    function loadItems() {
       try {
-        const result = await processImageWithSmartHDCompression(file, { maxDim: 600, targetMaxBytes: 300 * 1024 });
-        if (vicarEditPhotoVal) vicarEditPhotoVal.value = result.dataUrl;
-        if (vicarEditPreview) vicarEditPreview.src = result.dataUrl;
-        renderCompressionNotice('vicarEditCompressionNotice', result);
-      } catch (err) {
-        alert('Failed to process vicar photo: ' + err.message);
+        const saved = localStorage.getItem(cfg.storageKey);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (Array.isArray(parsed) && (parsed.length > 0 || cfg.allowEmpty)) return parsed;
+        }
+      } catch (e) {
+        console.warn(`Error reading ${cfg.label}`, e);
       }
-    });
-  }
+      return JSON.parse(JSON.stringify(cfg.defaultItems));
+    }
 
-  // Open Add Vicar Modal
-  if (openAddVicarModalBtn) {
-    openAddVicarModalBtn.addEventListener('click', () => {
-      vicarEditIndex.value = '-1';
-      vicarEditName.value = '';
-      vicarEditYears.value = '';
-      vicarEditNote.value = '';
-      vicarEditPhotoVal.value = 'assets/images/vicar_avatar.svg';
-      if (vicarEditPreview) vicarEditPreview.src = 'assets/images/vicar_avatar.svg';
-      if (vicarEditFileInput) vicarEditFileInput.value = '';
-      renderCompressionNotice('vicarEditCompressionNotice', null);
-      if (vicarEditorTitle) vicarEditorTitle.innerHTML = '<i class="fas fa-plus-circle" style="color:var(--admin-gold);"></i> Add Former Vicar';
-      if (vicarEditorCard) vicarEditorCard.style.display = 'block';
-      vicarEditName.focus();
-    });
-  }
+    let items = loadItems();
 
-  if (cancelVicarFormBtn) {
-    cancelVicarFormBtn.addEventListener('click', () => {
-      if (vicarEditorCard) vicarEditorCard.style.display = 'none';
-    });
-  }
-  if (cancelVicarEditorBtn) {
-    cancelVicarEditorBtn.addEventListener('click', () => {
-      if (vicarEditorCard) vicarEditorCard.style.display = 'none';
-    });
-  }
+    function persistItems(nextItems) {
+      items = nextItems;
+      localStorage.setItem(cfg.storageKey, JSON.stringify(items));
+      renderTable();
+    }
 
-  // Reset Vicars to Defaults
-  if (resetVicarsBtn) {
-    resetVicarsBtn.addEventListener('click', () => {
-      if (confirm('Reset Former Vicars to default records?')) {
-        currentVicarItems = JSON.parse(JSON.stringify(DEFAULT_FORMER_VICARS));
-        persistVicarItems(currentVicarItems);
+    function renderTable() {
+      if (!tableBody) return;
+      tableBody.innerHTML = '';
+
+      if (items.length === 0) {
+        tableBody.innerHTML = `
+          <tr>
+            <td colspan="7" style="text-align:center; padding:1.8rem; color:#94a3b8;">
+              No ${cfg.label.toLowerCase()} added yet. Click "Add ${cfg.singularLabel}" to create one.
+            </td>
+          </tr>
+        `;
+        return;
+      }
+
+      items.forEach((vic, idx) => {
+        const tr = document.createElement('tr');
+        const photoSrc = vic.photo || 'assets/images/vicar_avatar.svg';
+        tr.innerHTML = `
+          <td><span style="font-weight:700; color:#64748b;">#${idx + 1}</span></td>
+          <td style="text-align:center;">
+            <img src="${escapeHtml(photoSrc)}" alt="${escapeHtml(vic.name)}" style="width:40px; height:48px; border-radius:6px; object-fit:cover; border:1px solid #cbd5e1;">
+          </td>
+          <td>
+            <strong style="color:var(--admin-navy); font-size:0.95rem;">${escapeHtml(vic.name)}</strong>
+          </td>
+          <td>
+            <span style="display:inline-block; padding:0.25rem 0.6rem; border-radius:6px; background:#eff6ff; color:#1d4ed8; font-weight:700; font-size:0.85rem; border:1px solid #bfdbfe;">
+              ${escapeHtml(vic.years || 'Pastoral Term')}
+            </span>
+          </td>
+          <td>
+            <span style="color:#64748b; font-size:0.85rem;">${escapeHtml(vic.note || '—')}</span>
+          </td>
+          <td style="text-align:center;">
+            <button type="button" class="btn-icon-action move-up-btn" data-index="${idx}" ${idx === 0 ? 'disabled' : ''} title="Move Up">
+              <i class="fas fa-arrow-up"></i>
+            </button>
+            <button type="button" class="btn-icon-action move-down-btn" data-index="${idx}" ${idx === items.length - 1 ? 'disabled' : ''} title="Move Down" style="margin-left:4px;">
+              <i class="fas fa-arrow-down"></i>
+            </button>
+          </td>
+          <td style="text-align:center;">
+            <button type="button" class="btn-icon-action btn-icon-edit edit-btn" data-index="${idx}" title="Edit ${cfg.singularLabel}">
+              <i class="fas fa-edit"></i>
+            </button>
+            <button type="button" class="btn-icon-action btn-icon-delete delete-btn" data-index="${idx}" title="Delete ${cfg.singularLabel}" style="margin-left:4px;">
+              <i class="fas fa-trash-alt"></i>
+            </button>
+          </td>
+        `;
+        tableBody.appendChild(tr);
+      });
+
+      tableBody.querySelectorAll('.move-up-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const i = parseInt(btn.getAttribute('data-index'), 10);
+          if (i > 0) {
+            const temp = items[i];
+            items[i] = items[i - 1];
+            items[i - 1] = temp;
+            persistItems(items);
+            triggerSaveNotice();
+          }
+        });
+      });
+
+      tableBody.querySelectorAll('.move-down-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const i = parseInt(btn.getAttribute('data-index'), 10);
+          if (i < items.length - 1) {
+            const temp = items[i];
+            items[i] = items[i + 1];
+            items[i + 1] = temp;
+            persistItems(items);
+            triggerSaveNotice();
+          }
+        });
+      });
+
+      tableBody.querySelectorAll('.edit-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const i = parseInt(btn.getAttribute('data-index'), 10);
+          const item = items[i];
+          if (item) {
+            editIndex.value = i;
+            editName.value = item.name || '';
+            editYears.value = item.years || '';
+            editNote.value = item.note || '';
+            editPhotoVal.value = item.photo || 'assets/images/vicar_avatar.svg';
+            if (editPreview) editPreview.src = item.photo || 'assets/images/vicar_avatar.svg';
+            if (editFileInput) editFileInput.value = '';
+            renderCompressionNotice(cfg.compressionNoticeId, null);
+            if (editorTitle) editorTitle.innerHTML = `<i class="fas fa-edit" style="color:var(--admin-gold);"></i> Edit ${cfg.singularLabel}`;
+            if (editorCard) editorCard.style.display = 'block';
+            editName.focus();
+          }
+        });
+      });
+
+      tableBody.querySelectorAll('.delete-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const i = parseInt(btn.getAttribute('data-index'), 10);
+          const item = items[i];
+          if (confirm(`Remove "${item.name}" from ${cfg.label.toLowerCase()} list?`)) {
+            items.splice(i, 1);
+            persistItems(items);
+            triggerSaveNotice();
+          }
+        });
+      });
+    }
+
+    if (editFileInput) {
+      editFileInput.addEventListener('change', async (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        try {
+          const result = await processImageWithSmartHDCompression(file, { maxDim: 600, targetMaxBytes: 300 * 1024 });
+          if (editPhotoVal) editPhotoVal.value = result.dataUrl;
+          if (editPreview) editPreview.src = result.dataUrl;
+          renderCompressionNotice(cfg.compressionNoticeId, result);
+        } catch (err) {
+          alert(`Failed to process ${cfg.singularLabel.toLowerCase()} photo: ` + err.message);
+        }
+      });
+    }
+
+    if (openAddBtn) {
+      openAddBtn.addEventListener('click', () => {
+        editIndex.value = '-1';
+        editName.value = '';
+        editYears.value = '';
+        editNote.value = '';
+        editPhotoVal.value = 'assets/images/vicar_avatar.svg';
+        if (editPreview) editPreview.src = 'assets/images/vicar_avatar.svg';
+        if (editFileInput) editFileInput.value = '';
+        renderCompressionNotice(cfg.compressionNoticeId, null);
+        if (editorTitle) editorTitle.innerHTML = `<i class="fas fa-plus-circle" style="color:var(--admin-gold);"></i> Add ${cfg.singularLabel}`;
+        if (editorCard) editorCard.style.display = 'block';
+        editName.focus();
+      });
+    }
+
+    if (cancelFormBtn) {
+      cancelFormBtn.addEventListener('click', () => {
+        if (editorCard) editorCard.style.display = 'none';
+      });
+    }
+    if (cancelEditorBtn) {
+      cancelEditorBtn.addEventListener('click', () => {
+        if (editorCard) editorCard.style.display = 'none';
+      });
+    }
+
+    if (resetBtn) {
+      resetBtn.addEventListener('click', () => {
+        if (confirm(cfg.resetConfirmMessage)) {
+          items = JSON.parse(JSON.stringify(cfg.defaultItems));
+          persistItems(items);
+          triggerSaveNotice();
+          if (editorCard) editorCard.style.display = 'none';
+        }
+      });
+    }
+
+    if (saveItemBtn) {
+      saveItemBtn.addEventListener('click', () => {
+        const name = editName.value.trim();
+        const years = editYears.value.trim();
+        const note = editNote.value.trim();
+        const photo = editPhotoVal.value || 'assets/images/vicar_avatar.svg';
+        const index = parseInt(editIndex.value, 10);
+
+        if (!name) {
+          alert(`Please enter the ${cfg.singularLabel} Name.`);
+          editName.focus();
+          return;
+        }
+        if (!years) {
+          alert('Please enter Service Duration (years).');
+          editYears.focus();
+          return;
+        }
+
+        const vicarData = { name, years, note, photo };
+        if (index >= 0 && index < items.length) {
+          items[index] = vicarData;
+        } else {
+          items.push(vicarData);
+        }
+
+        persistItems(items);
+        if (editorCard) editorCard.style.display = 'none';
         triggerSaveNotice();
-        if (vicarEditorCard) vicarEditorCard.style.display = 'none';
-      }
-    });
+      });
+    }
+
+    if (savePanelBtn) {
+      savePanelBtn.addEventListener('click', () => {
+        saveConfig();
+      });
+    }
+
+    return {
+      getItems: () => items,
+      reset: () => {
+        items = JSON.parse(JSON.stringify(cfg.defaultItems));
+        renderTable();
+      },
+      renderTable
+    };
   }
 
-  // Save Vicar Item
-  if (saveVicarItemBtn) {
-    saveVicarItemBtn.addEventListener('click', () => {
-      const name = vicarEditName.value.trim();
-      const years = vicarEditYears.value.trim();
-      const note = vicarEditNote.value.trim();
-      const photo = vicarEditPhotoVal.value || 'assets/images/vicar_avatar.svg';
-      const index = parseInt(vicarEditIndex.value, 10);
+  const vicarsManager = createVicarListManager({
+    label: 'Former Vicars',
+    singularLabel: 'Vicar',
+    storageKey: VICARS_KEY,
+    defaultItems: DEFAULT_FORMER_VICARS,
+    allowEmpty: false,
+    resetConfirmMessage: 'Reset Former Vicars to default records?',
+    tableBodyId: 'vicarsTableBody',
+    editorCardId: 'vicarEditorCard',
+    editorTitleId: 'vicarEditorTitle',
+    editIndexId: 'vicarEditIndex',
+    editNameId: 'vicarEditName',
+    editYearsId: 'vicarEditYears',
+    editNoteId: 'vicarEditNote',
+    editPreviewId: 'vicarEditPreview',
+    editFileInputId: 'vicarEditFileInput',
+    editPhotoValId: 'vicarEditPhotoVal',
+    compressionNoticeId: 'vicarEditCompressionNotice',
+    openAddBtnId: 'openAddVicarModalBtn',
+    cancelFormBtnId: 'cancelVicarFormBtn',
+    cancelEditorBtnId: 'cancelVicarEditorBtn',
+    saveItemBtnId: 'saveVicarItemBtn',
+    resetBtnId: 'resetVicarsBtn',
+    savePanelBtnId: 'saveVicarsPanelBtn'
+  });
 
-      if (!name) {
-        alert('Please enter the Vicar Name.');
-        vicarEditName.focus();
-        return;
-      }
-      if (!years) {
-        alert('Please enter Service Duration (years).');
-        vicarEditYears.focus();
-        return;
-      }
+  const asstVicarsManager = createVicarListManager({
+    label: 'Assistant Vicars',
+    singularLabel: 'Assistant Vicar',
+    storageKey: ASSISTANT_VICARS_KEY,
+    defaultItems: [],
+    allowEmpty: true,
+    resetConfirmMessage: 'Clear all Assistant Vicar records?',
+    tableBodyId: 'asstVicarsTableBody',
+    editorCardId: 'asstVicarEditorCard',
+    editorTitleId: 'asstVicarEditorTitle',
+    editIndexId: 'asstVicarEditIndex',
+    editNameId: 'asstVicarEditName',
+    editYearsId: 'asstVicarEditYears',
+    editNoteId: 'asstVicarEditNote',
+    editPreviewId: 'asstVicarEditPreview',
+    editFileInputId: 'asstVicarEditFileInput',
+    editPhotoValId: 'asstVicarEditPhotoVal',
+    compressionNoticeId: 'asstVicarEditCompressionNotice',
+    openAddBtnId: 'openAddAsstVicarModalBtn',
+    cancelFormBtnId: 'cancelAsstVicarFormBtn',
+    cancelEditorBtnId: 'cancelAsstVicarEditorBtn',
+    saveItemBtnId: 'saveAsstVicarItemBtn',
+    resetBtnId: 'resetAsstVicarsBtn',
+    savePanelBtnId: 'saveAsstVicarsPanelBtn'
+  });
 
-      const vicarData = { name, years, note, photo };
-
-      if (index >= 0 && index < currentVicarItems.length) {
-        currentVicarItems[index] = vicarData;
-      } else {
-        currentVicarItems.push(vicarData);
-      }
-
-      persistVicarItems(currentVicarItems);
-      if (vicarEditorCard) vicarEditorCard.style.display = 'none';
-      triggerSaveNotice();
-    });
-  }
-
-  if (saveVicarsPanelBtn) {
-    saveVicarsPanelBtn.addEventListener('click', () => {
-      saveConfig();
-    });
-  }
-
-  renderVicarsTable();
+  vicarsManager.renderTable();
+  asstVicarsManager.renderTable();
 
   // =========================================================================
   // 6.4. PRIESTS & RELIGIOUS SISTERS FROM PARISH MANAGER (Full CRUD)
@@ -3129,7 +3187,8 @@ document.addEventListener('DOMContentLoaded', () => {
       localStorage.setItem(FEASTS_KEY, JSON.stringify(currentFeastItems));
       localStorage.setItem(HIGHLIGHTS_KEY, JSON.stringify(currentHighlightItems));
       localStorage.setItem(WINGS_KEY, JSON.stringify(currentWingItems));
-      localStorage.setItem(VICARS_KEY, JSON.stringify(currentVicarItems));
+      localStorage.setItem(VICARS_KEY, JSON.stringify(vicarsManager.getItems()));
+      localStorage.setItem(ASSISTANT_VICARS_KEY, JSON.stringify(asstVicarsManager.getItems()));
       localStorage.setItem(VOCATIONS_KEY, JSON.stringify(currentVocationItems));
 
       triggerSaveNotice();
@@ -3150,7 +3209,8 @@ document.addEventListener('DOMContentLoaded', () => {
   // Initialize and populate all form fields and managers on page load
   loadFormValues();
   renderWingsTable();
-  renderVicarsTable();
+  vicarsManager.renderTable();
+  asstVicarsManager.renderTable();
   renderVocationsTable();
 
   // 4. Reset to Defaults
@@ -3164,15 +3224,16 @@ document.addEventListener('DOMContentLoaded', () => {
         localStorage.removeItem(HIGHLIGHTS_KEY);
         localStorage.removeItem(WINGS_KEY);
         localStorage.removeItem(VICARS_KEY);
+        localStorage.removeItem(ASSISTANT_VICARS_KEY);
         localStorage.removeItem(VOCATIONS_KEY);
         currentNavItems = [...DEFAULT_NAV_ITEMS];
         currentFeastItems = [...DEFAULT_FEASTS];
         currentHighlightItems = [...DEFAULT_HIGHLIGHTS];
         currentWingItems = JSON.parse(JSON.stringify(DEFAULT_PIOUS_WINGS));
-        currentVicarItems = JSON.parse(JSON.stringify(DEFAULT_FORMER_VICARS));
+        vicarsManager.reset();
+        asstVicarsManager.reset();
         currentVocationItems = JSON.parse(JSON.stringify(DEFAULT_PARISH_VOCATIONS));
         renderWingsTable();
-        renderVicarsTable();
         renderVocationsTable();
         loadFormValues();
         alert('All fields, highlights, feasts, and menu items reset to original defaults! Click Save & Publish to apply.');

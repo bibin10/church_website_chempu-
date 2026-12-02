@@ -731,52 +731,52 @@ document.addEventListener('DOMContentLoaded', () => {
   const WINGS_KEY = 'st_thomas_pious_wings';
   const DEFAULT_PIOUS_WINGS = [
     {
-      icon: 'fa-hand-holding-heart',
-      tag: 'Charity & Relief',
-      title: 'St. Vincent de Paul Society',
-      malayalam: 'St. Vincent de Paul Society (SVP)',
-      desc: 'Providing compassionate monthly ration distribution, medical aid, education support, and emergency relief to underprivileged parish families.',
-      footer: 'Weekly Family Care & Mercy Ministry'
+      icon: 'fa-child',
+      tag: "Children's Ministry",
+      title: 'THIRUBALASAGHYAM',
+      malayalam: 'Holy Childhood Association (തിരുബാലസഖ്യം)',
+      desc: 'Inspiring Catholic children towards deep devotion to Infant Jesus, prayer, solidarity with global children, and missionary spirit.',
+      footer: 'Parish Holy Childhood Fellowship'
     },
     {
-      icon: 'fa-dove',
-      tag: 'Family Ministry',
-      title: 'Mathruvedi',
-      malayalam: "Mothers' Guild",
-      desc: 'Fostering Christian motherhood, domestic prayers, altar floral arrangements, family values, and pastoral solidarity among parish mothers.',
-      footer: 'Domestic Church & Marian Fellowship'
+      icon: 'fa-cross',
+      tag: 'Spiritual Fellowship',
+      title: 'CLC',
+      malayalam: 'Christian Life Community (CLC)',
+      desc: 'Ignatian-inspired community fostering personal sanctification, silent prayer, spiritual discernment, and active lay apostolic outreach.',
+      footer: 'Ignatian Lay Apostolic Community'
     },
     {
-      icon: 'fa-shield-alt',
-      tag: 'Parish Guardians',
-      title: 'Pithruvedi',
-      malayalam: "Fathers' Guild",
-      desc: 'Catholic fathers committed to spiritual leadership, temporal parish security, feast logistics, and youth mentoring.',
-      footer: 'Temporal Leadership & Feast Support'
+      icon: 'fa-users',
+      tag: 'Youth Movement',
+      title: 'KCYM',
+      malayalam: 'Kerala Catholic Youth Movement (KCYM)',
+      desc: 'Empowering young Catholic men and women through faith leadership, community empowerment, social action, and parish service.',
+      footer: 'Kerala Catholic Youth Movement'
     },
     {
       icon: 'fa-fire',
       tag: 'Youth Wing',
-      title: 'SMYM Youth Movement',
-      malayalam: 'Syro-Malabar Youth Movement',
-      desc: 'Energizing parish youth through gospel values, blood donation drives, sports, creative arts, and leadership conventions.',
-      footer: 'Youth Leadership & Community Service'
+      title: 'SCYM',
+      malayalam: 'Syro-Malabar Catholic Youth Movement (SCYM)',
+      desc: 'Dynamic youth apostolate dedicated to the preservation of liturgical traditions, apostolic fervor, and vibrant parish involvement.',
+      footer: 'Parish Catholic Youth Wing'
     },
     {
-      icon: 'fa-music',
-      tag: 'Sacred Choral',
-      title: 'St. Thomas Liturgical Choir',
-      malayalam: 'Parish Liturgical Choir',
-      desc: 'Leading celestial East-Syriac and Malayalam liturgical hymns, sacred psalms, and solemn choral devotions during Holy Qurbana.',
-      footer: 'Sacred Music & Feast Choral Service'
+      icon: 'fa-female',
+      tag: "Women's Guild",
+      title: 'WOMENS WELFARE',
+      malayalam: "Mathruvedhi & Women's Welfare (മാതൃവേദി)",
+      desc: 'Fostering Christian motherhood, domestic sanctity, family prayer support, altar decoration, and parish pastoral solidarity.',
+      footer: "Mathruvedhi & Women's Fellowship"
     },
     {
-      icon: 'fa-crown',
-      tag: 'Marian Devotion',
-      title: 'Legion of Mary',
-      malayalam: 'Legion of Mary',
-      desc: 'Devoted Marian legionaries engaged in weekly rosary chains, hospital visitations, and comforting the homebound elderly.',
-      footer: 'Weekly Rosary & Spiritual Solace'
+      icon: 'fa-hand-holding-heart',
+      tag: 'Charity & Relief',
+      title: 'ST. VINCENT DE PAUL SOCIETY',
+      malayalam: 'St. Vincent de Paul Society (SVP)',
+      desc: 'Providing compassionate monthly ration distribution, medical aid, education support, and emergency relief to underprivileged parish families.',
+      footer: 'Weekly Family Care & Mercy Ministry'
     }
   ];
 
@@ -1002,6 +1002,8 @@ document.addEventListener('DOMContentLoaded', () => {
   // 0.9. Former Parish Vicars 3-in-a-Row Carousel (Dynamic from Admin CMS)
   // =========================================================================
   const VICARS_KEY = 'st_thomas_former_vicars';
+  const ASSISTANT_VICARS_KEY = 'st_thomas_assistant_vicars';
+  const DEFAULT_ASSISTANT_VICARS = [];
   const DEFAULT_FORMER_VICARS = [
   {
     name: 'Rev. Fr. Sebastian Thottappilly',
@@ -1095,30 +1097,36 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 ];
 
-  function initFormerVicarsCarousel() {
-    const stage = document.getElementById('vicarsTrioStage');
-    const dotsWrap = document.getElementById('vicarDots');
-    const prevBtn = document.getElementById('vicarPrevBtn');
-    const nextBtn = document.getElementById('vicarNextBtn');
-    const wrapper = document.getElementById('vicarsCarouselWrapper');
+  function initVicarTrioCarousel(cfg) {
+    const stage = document.getElementById(cfg.stageId);
+    const dotsWrap = document.getElementById(cfg.dotsId);
+    const prevBtn = document.getElementById(cfg.prevBtnId);
+    const nextBtn = document.getElementById(cfg.nextBtnId);
+    const wrapper = document.getElementById(cfg.wrapperId);
 
     if (!stage) return;
 
-    let vicars = DEFAULT_FORMER_VICARS;
+    let vicars = cfg.defaultItems;
     try {
-      const saved = localStorage.getItem(VICARS_KEY);
+      const saved = localStorage.getItem(cfg.storageKey);
       if (saved) {
         const parsed = JSON.parse(saved);
-        if (Array.isArray(parsed) && parsed.length > 0) vicars = parsed;
+        if (Array.isArray(parsed) && (parsed.length > 0 || cfg.allowEmpty)) vicars = parsed;
       }
     } catch (e) {
-      console.warn('Could not read former vicars from storage', e);
+      console.warn('Could not read vicars from storage', e);
     }
 
     if (vicars.length === 0) {
-      stage.innerHTML = '<p style="text-align:center; color:var(--text-muted); padding:2rem;">No former vicar records available.</p>';
+      if (prevBtn) prevBtn.style.display = 'none';
+      if (nextBtn) nextBtn.style.display = 'none';
+      if (dotsWrap) dotsWrap.innerHTML = '';
+      stage.innerHTML = `<p style="text-align:center; color:var(--text-muted); padding:2rem; width:100%;">${cfg.emptyMessage}</p>`;
       return;
     }
+
+    if (prevBtn) prevBtn.style.display = vicars.length > 1 ? '' : 'none';
+    if (nextBtn) nextBtn.style.display = vicars.length > 1 ? '' : 'none';
 
     // Default center card to Present Vicar (the last item)
     let activeIndex = vicars.length - 1;
@@ -1127,16 +1135,25 @@ document.addEventListener('DOMContentLoaded', () => {
       stage.innerHTML = '';
       const total = vicars.length;
 
-      // Determine Left (Previous), Center (Active), and Right (Next) indices
-      const prevIdx = (activeIndex - 1 + total) % total;
-      const currIdx = activeIndex;
-      const nextIdx = (activeIndex + 1) % total;
-
-      const itemsToRender = [
-        { data: vicars[prevIdx], role: 'prev', index: prevIdx },
-        { data: vicars[currIdx], role: 'center', index: currIdx },
-        { data: vicars[nextIdx], role: 'next', index: nextIdx }
-      ];
+      let itemsToRender;
+      if (total === 1) {
+        itemsToRender = [{ data: vicars[0], role: 'center', index: 0 }];
+      } else if (total === 2) {
+        const otherIdx = (activeIndex + 1) % total;
+        itemsToRender = [
+          { data: vicars[activeIndex], role: 'center', index: activeIndex },
+          { data: vicars[otherIdx], role: 'next', index: otherIdx }
+        ];
+      } else {
+        const prevIdx = (activeIndex - 1 + total) % total;
+        const currIdx = activeIndex;
+        const nextIdx = (activeIndex + 1) % total;
+        itemsToRender = [
+          { data: vicars[prevIdx], role: 'prev', index: prevIdx },
+          { data: vicars[currIdx], role: 'center', index: currIdx },
+          { data: vicars[nextIdx], role: 'next', index: nextIdx }
+        ];
+      }
 
       itemsToRender.forEach(slot => {
         const card = document.createElement('div');
@@ -1146,7 +1163,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const photoUrl = slot.data.photo || 'assets/images/vicar_avatar.svg';
         const isCenter = slot.role === 'center';
         const isPresent = (slot.data.years || '').toUpperCase().includes('PRESENT');
-        const badgeText = isPresent ? 'Present Vicar' : 'Former Vicar';
+        const badgeText = isPresent ? cfg.presentLabel : cfg.formerLabel;
         const badgeClass = isPresent ? 'vicar-badge-present' : 'vicar-badge-former';
 
         card.innerHTML = `
@@ -1179,10 +1196,11 @@ document.addEventListener('DOMContentLoaded', () => {
     function renderDots() {
       if (!dotsWrap) return;
       dotsWrap.innerHTML = '';
+      if (vicars.length <= 1) return;
       vicars.forEach((_, i) => {
         const dot = document.createElement('button');
         dot.className = `vicar-dot ${i === activeIndex ? 'active' : ''}`;
-        dot.setAttribute('aria-label', `Go to Vicar ${i + 1}`);
+        dot.setAttribute('aria-label', `Go to ${cfg.formerLabel} ${i + 1}`);
         dot.addEventListener('click', () => {
           activeIndex = i;
           renderTrio();
@@ -1226,7 +1244,33 @@ document.addEventListener('DOMContentLoaded', () => {
     renderTrio();
   }
 
-  initFormerVicarsCarousel();
+  initVicarTrioCarousel({
+    stageId: 'vicarsTrioStage',
+    dotsId: 'vicarDots',
+    prevBtnId: 'vicarPrevBtn',
+    nextBtnId: 'vicarNextBtn',
+    wrapperId: 'vicarsCarouselWrapper',
+    storageKey: VICARS_KEY,
+    defaultItems: DEFAULT_FORMER_VICARS,
+    presentLabel: 'Present Vicar',
+    formerLabel: 'Former Vicar',
+    emptyMessage: 'No former vicar records available.',
+    allowEmpty: false
+  });
+
+  initVicarTrioCarousel({
+    stageId: 'asstVicarsTrioStage',
+    dotsId: 'asstVicarDots',
+    prevBtnId: 'asstVicarPrevBtn',
+    nextBtnId: 'asstVicarNextBtn',
+    wrapperId: 'asstVicarsCarouselWrapper',
+    storageKey: ASSISTANT_VICARS_KEY,
+    defaultItems: DEFAULT_ASSISTANT_VICARS,
+    presentLabel: 'Present Assistant Vicar',
+    formerLabel: 'Former Assistant Vicar',
+    emptyMessage: 'Assistant Vicar records can be added from the Parish CMS Portal.',
+    allowEmpty: true
+  });
 
   // =========================================================================
   // 0.95. Vocations Filter Bar (Priests & Religious Sisters from Parish)

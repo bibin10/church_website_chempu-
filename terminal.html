@@ -66,6 +66,9 @@
       <button class="nav-item" data-section="former-vicars-panel">
         <i class="fas fa-user-clock"></i> <span>Parish Vicars Lineage</span>
       </button>
+      <button class="nav-item" data-section="assistant-vicars-panel">
+        <i class="fas fa-hands-praying"></i> <span>Assistant Vicars</span>
+      </button>
       <button class="nav-item" data-section="vocations-panel">
         <i class="fas fa-praying-hands"></i> <span>Priests &amp; Sisters from Parish</span>
       </button>
@@ -1230,6 +1233,114 @@
                 </a>
                 <button type="button" class="btn-primary" id="saveVicarsPanelBtn" style="padding:0.6rem 1.4rem; font-size:0.9rem; display:inline-flex; align-items:center; gap:0.5rem; background:var(--admin-gold); color:var(--admin-navy); font-weight:700;">
                   <i class="fas fa-save"></i> Save &amp; Publish Vicars
+                </button>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           6.3B. ASSISTANT VICARS (FORMER & PRESENT)
+           =================================================================== -->
+      <section class="admin-panel" id="assistant-vicars-panel">
+        <div class="panel-card">
+          <div class="panel-card-header" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem;">
+            <div>
+              <h3><i class="fas fa-hands-praying" style="color:var(--admin-gold);"></i> Assistant Vicars (Former &amp; Present)</h3>
+              <p>Add, edit, reorder, or update former and present assistant vicars. Any assistant vicar marked with <strong>"Present"</strong> in their duration is automatically badged as <strong>"Present Assistant Vicar"</strong> on the website.</p>
+            </div>
+            <div style="display:flex; gap:0.6rem; align-items:center;">
+              <button class="btn-secondary" id="resetAsstVicarsBtn" type="button" style="padding:0.6rem 1rem; font-size:0.85rem;">
+                <i class="fas fa-undo"></i> Clear Assistant Vicars
+              </button>
+              <button class="btn-primary" id="openAddAsstVicarModalBtn" type="button" style="padding:0.6rem 1.2rem; font-size:0.88rem;">
+                <i class="fas fa-plus"></i> Add Assistant Vicar
+              </button>
+            </div>
+          </div>
+          <div class="panel-card-body">
+
+            <!-- Table of Assistant Vicars -->
+            <div class="table-responsive">
+              <table class="intentions-table" id="asstVicarsTable">
+                <thead>
+                  <tr>
+                    <th style="width: 50px;">Pos</th>
+                    <th style="width: 70px; text-align:center;">Photo</th>
+                    <th>Assistant Vicar Name</th>
+                    <th>Service Duration (Years)</th>
+                    <th>Tenure Note / Role</th>
+                    <th style="width: 110px; text-align: center;">Reorder</th>
+                    <th style="width: 120px; text-align: center;">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="asstVicarsTableBody">
+                  <!-- Rendered dynamically via admin.js -->
+                </tbody>
+              </table>
+            </div>
+
+            <!-- Add / Edit Assistant Vicar Sub-Form Card -->
+            <div id="asstVicarEditorCard" class="sub-form-card" style="display:none; margin-top:1.8rem; background:#f8fafc; border:1px solid #cbd5e1; border-radius:12px; padding:1.6rem; box-shadow:0 8px 24px rgba(15, 28, 63, 0.08);">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1.2rem; border-bottom:1px solid #e2e8f0; padding-bottom:0.75rem;">
+                <h4 id="asstVicarEditorTitle" style="color:var(--admin-navy); margin:0; font-size:1.05rem;">
+                  <i class="fas fa-edit" style="color:var(--admin-gold);"></i> Edit Assistant Vicar
+                </h4>
+                <button type="button" id="cancelAsstVicarEditorBtn" style="background:none; border:none; font-size:1.1rem; color:#64748b; cursor:pointer;">&times;</button>
+              </div>
+
+              <input type="hidden" id="asstVicarEditIndex" value="-1">
+
+              <div class="form-row">
+                <div class="form-group flex-2">
+                  <label>Assistant Vicar Name (English) *</label>
+                  <input type="text" id="asstVicarEditName" placeholder="e.g. Rev. Fr. ..." required>
+                </div>
+                <div class="form-group flex-1">
+                  <label>Service Duration (From - To) *</label>
+                  <input type="text" id="asstVicarEditYears" placeholder="e.g. 2024 - Present" required>
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group flex-2">
+                  <label>Tenure Note / Role (Optional)</label>
+                  <input type="text" id="asstVicarEditNote" placeholder="e.g. Youth ministry, catechism, and pastoral assistance">
+                </div>
+                <div class="form-group flex-1">
+                  <label>Photo Source (File Upload or URL)</label>
+                  <div style="display:flex; gap:0.6rem; align-items:center;">
+                    <img id="asstVicarEditPreview" src="assets/images/vicar_avatar.svg" alt="Preview" style="width:48px; height:56px; border-radius:8px; object-fit:cover; border:1.5px solid var(--admin-gold);">
+                    <div style="flex:1;">
+                      <input type="file" id="asstVicarEditFileInput" accept="image/*" style="font-size:0.78rem;">
+                      <input type="hidden" id="asstVicarEditPhotoVal" value="assets/images/vicar_avatar.svg">
+                    </div>
+                  </div>
+                  <div id="asstVicarEditCompressionNotice" style="display:none; margin-top:0.3rem;"></div>
+                </div>
+              </div>
+
+              <div style="display:flex; justify-content:flex-end; gap:0.8rem; margin-top:1.2rem;">
+                <button type="button" class="btn-secondary" id="cancelAsstVicarFormBtn">Cancel</button>
+                <button type="button" class="btn-primary" id="saveAsstVicarItemBtn">
+                  <i class="fas fa-check"></i> Save Assistant Vicar
+                </button>
+              </div>
+            </div>
+
+            <!-- Bottom Save / Publish Bar -->
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-top:2rem; padding-top:1.2rem; border-top:1px solid #e2e8f0; flex-wrap:wrap; gap:1rem;">
+              <div style="font-size:0.88rem; color:#475569;">
+                <i class="fas fa-check-circle" style="color:#10b981;"></i> Updates sync live to the Assistant Vicars section below Parish Vicars on <strong>clergy.html</strong>.
+              </div>
+              <div style="display:flex; gap:0.8rem; align-items:center;">
+                <a href="clergy.html#assistant-vicars" target="_blank" rel="noopener noreferrer" class="btn-secondary" style="font-size:0.85rem; padding:0.55rem 1rem; text-decoration:none; display:inline-flex; align-items:center; gap:0.4rem;">
+                  <i class="fas fa-external-link-alt"></i> View on Live Site
+                </a>
+                <button type="button" class="btn-primary" id="saveAsstVicarsPanelBtn" style="padding:0.6rem 1.4rem; font-size:0.9rem; display:inline-flex; align-items:center; gap:0.5rem; background:var(--admin-gold); color:var(--admin-navy); font-weight:700;">
+                  <i class="fas fa-save"></i> Save &amp; Publish Assistant Vicars
                 </button>
               </div>
             </div>
