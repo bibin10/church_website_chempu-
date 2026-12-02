@@ -373,7 +373,7 @@ img {
   align-items: center;
   justify-content: center;
   color: #ffffff;
-  background: #081124;
+  background: linear-gradient(180deg, #4b73ad 0%, #87a9d6 55%, #233c63 100%);
   overflow: hidden;
   z-index: 10;
 }
