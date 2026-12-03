@@ -15,7 +15,7 @@ const DEFAULT_ADMIN_CONFIG = {
   notice_address: 'Chempu P.O., Vaikom, Kottayam',
 
   // 2. Hero Section
-  hero_image: 'assets/images/st_thomas_chempu_church_facade_v3.jpg',
+  hero_image: 'assets/images/st_thomas_chempu_church_facade_v3.jpg?v=3',
   hero_badge: 'Archdiocese of Ernakulam-Angamaly • Estd. 1307 AD',
   hero_title1: 'St. Thomas Syro-Malabar',
   hero_title2: 'Roman Catholic Church, Chempu',
@@ -212,7 +212,12 @@ document.addEventListener('DOMContentLoaded', () => {
       // 2. Hero Section
       const heroImg = document.getElementById('live_hero_bg_media');
       if (cfg.hero_image && heroImg) {
-        heroImg.src = cfg.hero_image;
+        const targetHeroSrc = cfg.hero_image === 'assets/images/st_thomas_chempu_church_facade_v3.jpg'
+          ? 'assets/images/st_thomas_chempu_church_facade_v3.jpg?v=3'
+          : cfg.hero_image;
+        if (heroImg.getAttribute('src') !== targetHeroSrc) {
+          heroImg.src = targetHeroSrc;
+        }
       }
       if (cfg.hero_badge) {
         const bEl = document.getElementById('live_hero_badge');
