@@ -1528,6 +1528,8 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
+  let editingGalleryIdx = -1;
+
   function renderAdminGalleryGrid() {
     const container = document.getElementById('adminGalleryCardsContainer');
     const countEl = document.getElementById('adminGalleryCount');
@@ -1554,18 +1556,120 @@ document.addEventListener('DOMContentLoaded', () => {
             <span class="admin-gallery-cat-chip">${catLabel}</span>
           </div>
           <div class="admin-gallery-info">
+            ${editingGalleryIdx === idx ? `
+              <div style="display: flex; flex-direction: column; gap: 0.45rem;">
+                <input type="text" class="admin-gallery-edit-title" value="${(item.title || '').replace(/"/g, '&quot;')}" placeholder="Photo Title" style="width: 100%; padding: 0.35rem 0.5rem; font-size: 0.82rem; border: 1px solid #cbd5e1; border-radius: 5px;">
+                <input type="text" class="admin-gallery-edit-subtitle" value="${(item.subtitle || '').replace(/"/g, '&quot;')}" placeholder="Subtitle / Description" style="width: 100%; padding: 0.35rem 0.5rem; font-size: 0.78rem; border: 1px solid #cbd5e1; border-radius: 5px;">
+                <select class="admin-gallery-edit-cat" style="width: 100%; padding: 0.35rem 0.5rem; font-size: 0.78rem; border: 1px solid #cbd5e1; border-radius: 5px; background: #fff;">
+                  <option value="facade" ${item.category === 'facade' ? 'selected' : ''}>Church Facade</option>
+                  <option value="altar" ${item.category === 'altar' ? 'selected' : ''}>Sacred Altar</option>
+                  <option value="thirunal" ${item.category === 'thirunal' ? 'selected' : ''}>Thirunal &amp; Feast</option>
+                  <option value="heritage" ${item.category === 'heritage' ? 'selected' : ''}>Parish Heritage</option>
+                </select>
+                <div style="display: flex; gap: 0.4rem; justify-content: flex-end; margin-top: 0.2rem;">
+                  <button type="button" class="admin-gallery-save-btn" data-save-idx="${idx}" style="padding: 0.3rem 0.65rem; font-size: 0.75rem; background: #0f766e; color: #fff; border: none; border-radius: 5px; cursor: pointer; font-weight: 600;">
+                    <i class="fas fa-check"></i> Save
+                  </button>
+                  <button type="button" class="admin-gallery-cancel-btn" style="padding: 0.3rem 0.65rem; font-size: 0.75rem; background: #e2e8f0; color: #334155; border: none; border-radius: 5px; cursor: pointer;">
+                    Cancel
+                  </button>
+                </div>
+              </div>
+            ` : `
             <div class="admin-gallery-title" title="${item.title}">${item.title}</div>
             <div class="admin-gallery-subtitle">${item.subtitle || 'St. Thomas Church Chempu'}</div>
-            <div class="admin-gallery-actions">
+            <div class="admin-gallery-actions" style="display: flex; align-items: center; justify-content: space-between; gap: 0.35rem; flex-wrap: wrap;">
               <span style="font-size: 0.72rem; color: #94a3b8;">Photo #${idx + 1}</span>
-              <button type="button" class="admin-gallery-del-btn" data-delete-idx="${idx}">
-                <i class="fas fa-trash-alt"></i> Delete
-              </button>
+              <div style="display: flex; align-items: center; gap: 0.3rem;">
+                <button type="button" class="admin-gallery-move-btn" data-up-idx="${idx}" title="Move Up" ${idx === 0 ? 'disabled style="opacity:0.4;cursor:not-allowed;"' : ''} style="padding: 0.25rem 0.45rem; font-size: 0.72rem; border: 1px solid #cbd5e1; background: #fff; color: #334155; border-radius: 5px; cursor: pointer;">
+                  <i class="fas fa-arrow-up"></i>
+                </button>
+                <button type="button" class="admin-gallery-move-btn" data-down-idx="${idx}" title="Move Down" ${idx === currentGalleryItems.length - 1 ? 'disabled style="opacity:0.4;cursor:not-allowed;"' : ''} style="padding: 0.25rem 0.45rem; font-size: 0.72rem; border: 1px solid #cbd5e1; background: #fff; color: #334155; border-radius: 5px; cursor: pointer;">
+                  <i class="fas fa-arrow-down"></i>
+                </button>
+                <button type="button" class="admin-gallery-edit-btn" data-edit-idx="${idx}" title="Edit Details" style="padding: 0.25rem 0.5rem; font-size: 0.72rem; border: 1px solid #cbd5e1; background: #f8fafc; color: #0f172a; border-radius: 5px; cursor: pointer;">
+                  <i class="fas fa-pen"></i> Edit
+                </button>
+                <button type="button" class="admin-gallery-del-btn" data-delete-idx="${idx}">
+                  <i class="fas fa-trash-alt"></i> Delete
+                </button>
+              </div>
             </div>
+            `}
           </div>
         </div>
       `;
     }).join('');
+
+    // Attach move up/down listeners
+    container.querySelectorAll('[data-up-idx]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const idx = parseInt(btn.getAttribute('data-up-idx'), 10);
+        if (idx > 0) {
+          const temp = currentGalleryItems[idx - 1];
+          currentGalleryItems[idx - 1] = currentGalleryItems[idx];
+          currentGalleryItems[idx] = temp;
+          saveGalleryItems(currentGalleryItems);
+          renderAdminGalleryGrid();
+        }
+      });
+    });
+
+    container.querySelectorAll('[data-down-idx]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const idx = parseInt(btn.getAttribute('data-down-idx'), 10);
+        if (idx < currentGalleryItems.length - 1) {
+          const temp = currentGalleryItems[idx + 1];
+          currentGalleryItems[idx + 1] = currentGalleryItems[idx];
+          currentGalleryItems[idx] = temp;
+          saveGalleryItems(currentGalleryItems);
+          renderAdminGalleryGrid();
+        }
+      });
+    });
+
+    // Attach edit listeners
+    container.querySelectorAll('.admin-gallery-edit-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        editingGalleryIdx = parseInt(btn.getAttribute('data-edit-idx'), 10);
+        renderAdminGalleryGrid();
+      });
+    });
+
+    container.querySelectorAll('.admin-gallery-cancel-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        editingGalleryIdx = -1;
+        renderAdminGalleryGrid();
+      });
+    });
+
+    container.querySelectorAll('.admin-gallery-save-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const idx = parseInt(btn.getAttribute('data-save-idx'), 10);
+        const card = btn.closest('.admin-gallery-card');
+        if (!card || !currentGalleryItems[idx]) return;
+
+        const titleInput = card.querySelector('.admin-gallery-edit-title');
+        const subtitleInput = card.querySelector('.admin-gallery-edit-subtitle');
+        const catSelect = card.querySelector('.admin-gallery-edit-cat');
+
+        const trimmedTitle = titleInput ? titleInput.value.trim() : '';
+        if (!trimmedTitle) {
+          alert('Photo title cannot be empty.');
+          return;
+        }
+
+        currentGalleryItems[idx] = {
+          ...currentGalleryItems[idx],
+          title: trimmedTitle,
+          subtitle: (subtitleInput ? subtitleInput.value.trim() : '') || 'St. Thomas Church Chempu',
+          category: catSelect ? catSelect.value : currentGalleryItems[idx].category
+        };
+        editingGalleryIdx = -1;
+        saveGalleryItems(currentGalleryItems);
+        renderAdminGalleryGrid();
+      });
+    });
 
     // Attach delete listeners
     container.querySelectorAll('.admin-gallery-del-btn').forEach(btn => {
