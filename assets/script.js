@@ -632,6 +632,10 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     if (!Array.isArray(items) || items.length === 0) {
+      items = DEFAULT_GALLERY_ITEMS;
+    }
+
+    if (!Array.isArray(items) || items.length === 0) {
       container.innerHTML = '<p style="color:#64748b; font-style:italic;">No upcoming parish feasts scheduled.</p>';
       return;
     }
@@ -711,6 +715,10 @@ document.addEventListener('DOMContentLoaded', () => {
       if (saved) items = JSON.parse(saved);
     } catch (e) {
       console.warn('Highlights config error', e);
+    }
+
+    if (!Array.isArray(items) || items.length === 0) {
+      items = DEFAULT_GALLERY_ITEMS;
     }
 
     if (!Array.isArray(items) || items.length === 0) {
@@ -1567,6 +1575,10 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     } catch (e) {
       console.warn('Could not hydrate gallery from storage:', e);
+    }
+
+    if (!Array.isArray(items) || items.length === 0) {
+      items = DEFAULT_GALLERY_ITEMS;
     }
 
     if (!Array.isArray(items) || items.length === 0) {
