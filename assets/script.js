@@ -1523,7 +1523,38 @@ document.addEventListener('DOMContentLoaded', () => {
   const GALLERY_KEY = 'st_thomas_gallery';
   const galleryGrid = document.getElementById('galleryGrid');
 
-  const DEFAULT_GALLERY_ITEMS = [];
+  const DEFAULT_GALLERY_ITEMS = [
+    {
+      src: 'assets/images/gallery_church_facade.jpg',
+      title: 'St. Thomas Church Facade',
+      subtitle: 'Historic white-and-gold facade of St. Thomas RC Church, Chempu',
+      category: 'facade'
+    },
+    {
+      src: 'assets/images/gallery_church_courtyard.jpg',
+      title: 'Church Courtyard & Flagpole',
+      subtitle: 'Main church exterior with the ceremonial golden flagpole (Kodimaram)',
+      category: 'facade'
+    },
+    {
+      src: 'assets/images/gallery_sacred_altar.jpg',
+      title: 'Sacred Main Altar (Madbaha)',
+      subtitle: 'Ornate Syro-Malabar sanctuary altar and celestial ceiling frescoes',
+      category: 'altar'
+    },
+    {
+      src: 'assets/images/gallery_church_interior.jpg',
+      title: 'Church Nave & Sanctuary View',
+      subtitle: 'Full interior view of the worship hall leading to the sacred altar',
+      category: 'altar'
+    },
+    {
+      src: 'assets/images/gallery_st_thomas_grotto.jpg',
+      title: 'St. Thomas Grotto',
+      subtitle: 'Sacred stone grotto depicting the martyrdom of St. Thomas the Apostle',
+      category: 'facade'
+    }
+  ];
 
   function initGallery() {
     if (!galleryGrid) return;

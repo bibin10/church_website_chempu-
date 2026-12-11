@@ -603,7 +603,62 @@ const DEFAULT_PIOUS_WINGS = [
 ];
 
 // Default Parish Photo Gallery Items (Empty by default until user uploads)
-const DEFAULT_GALLERY_ITEMS = [];
+const DEFAULT_GALLERY_ITEMS = [
+  {
+    src: 'assets/images/gallery_church_facade.jpg',
+    title: 'St. Thomas Church Facade',
+    subtitle: 'Historic white-and-gold facade of St. Thomas RC Church, Chempu',
+    category: 'facade'
+  },
+  {
+    src: 'assets/images/gallery_church_courtyard.jpg',
+    title: 'Church Courtyard & Flagpole',
+    subtitle: 'Main church exterior with the ceremonial golden flagpole (Kodimaram)',
+    category: 'facade'
+  },
+  {
+    src: 'assets/images/gallery_sacred_altar.jpg',
+    title: 'Sacred Main Altar (Madbaha)',
+    subtitle: 'Ornate Syro-Malabar sanctuary altar and celestial ceiling frescoes',
+    category: 'altar'
+  },
+  {
+    src: 'assets/images/gallery_church_interior.jpg',
+    title: 'Church Nave & Sanctuary View',
+    subtitle: 'Full interior view of the worship hall leading to the sacred altar',
+    category: 'altar'
+  },
+  {
+    src: 'assets/images/gallery_st_thomas_grotto.jpg',
+    title: 'St. Thomas Grotto',
+    subtitle: 'Sacred stone grotto depicting the martyrdom of St. Thomas the Apostle',
+    category: 'facade'
+  },
+  {
+    src: 'assets/images/gallery_church_courtyard.jpg',
+    title: 'Church Courtyard & Flagpole',
+    subtitle: 'Main church exterior with the ceremonial golden flagpole (Kodimaram)',
+    category: 'facade'
+  },
+  {
+    src: 'assets/images/gallery_sacred_altar.jpg',
+    title: 'Sacred Main Altar (Madbaha)',
+    subtitle: 'Ornate Syro-Malabar sanctuary altar and celestial ceiling frescoes',
+    category: 'altar'
+  },
+  {
+    src: 'assets/images/gallery_church_interior.jpg',
+    title: 'Church Nave & Sanctuary View',
+    subtitle: 'Full interior view of the worship hall leading to the sacred altar',
+    category: 'altar'
+  },
+  {
+    src: 'assets/images/gallery_st_thomas_grotto.jpg',
+    title: 'St. Thomas Grotto',
+    subtitle: 'Sacred stone grotto depicting the martyrdom of St. Thomas the Apostle',
+    category: 'facade'
+  }
+];
 
 // Default Main Feast Highlights
 const DEFAULT_HIGHLIGHTS = [
@@ -1690,7 +1745,26 @@ document.addEventListener('DOMContentLoaded', () => {
   const newGalleryPlaceholder = document.getElementById('newGalleryPlaceholder');
   const addGalleryItemBtn = document.getElementById('addGalleryItemBtn');
   const resetGalleryDefaultBtn = document.getElementById('resetGalleryDefaultBtn');
+  const exportGalleryBtn = document.getElementById('exportGalleryBtn');
   let currentNewGalleryDataUrl = '';
+
+  if (exportGalleryBtn) {
+    exportGalleryBtn.addEventListener('click', () => {
+      if (!currentGalleryItems || currentGalleryItems.length === 0) {
+        alert('No gallery photos to export.');
+        return;
+      }
+      const blob = new Blob([JSON.stringify(currentGalleryItems, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'gallery_export.json';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    });
+  }
 
   if (newGalleryFileInput) {
     newGalleryFileInput.addEventListener('change', async (e) => {
