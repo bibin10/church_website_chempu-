@@ -2563,7 +2563,80 @@ document.addEventListener('DOMContentLoaded', () => {
     label: 'Assistant Vicars',
     singularLabel: 'Assistant Vicar',
     storageKey: ASSISTANT_VICARS_KEY,
-    defaultItems: [],
+    defaultItems: [
+      {
+        name: 'Rev. Fr. George Nelliyaniyil CMF',
+        years: 'Feb 2012 – May 2012',
+        photo: 'assets/images/fr_george_nelliyaniyil.jpg',
+        note: 'Claretian Missionaries (CMF) • Pastoral care & sacramental ministry'
+      },
+      {
+        name: 'Rev. Fr. James Pulikkachundayil OCD',
+        years: 'Former Assistant Vicar',
+        photo: 'assets/images/vicar_avatar.svg',
+        note: 'Order of Discalced Carmelites (OCD) • Assistant Parish Vicar'
+      },
+      {
+        name: 'Rev. Fr. Saji Kallookkaran RCJ',
+        years: 'Mar 2010 – Sep 2010',
+        photo: 'assets/images/fr_saji_kallookkaran.jpg',
+        note: 'Rogationists of the Heart of Jesus (RCJ) • Pastoral care & ministry'
+      },
+      {
+        name: 'Rev. Fr. Alosius Polackal',
+        years: 'Former Assistant Vicar',
+        photo: 'assets/images/vicar_avatar.svg',
+        note: 'Pastoral care, liturgical ministry, and parish fellowship'
+      },
+      {
+        name: 'Rev. Fr. Denny Aavimoottil',
+        years: 'Former Assistant Vicar',
+        photo: 'assets/images/vicar_avatar.svg',
+        note: 'Pastoral care, liturgical ministry, and parish fellowship'
+      },
+      {
+        name: 'Rev. Fr. Dileep Parackal RCJ',
+        years: 'Former Assistant Vicar',
+        photo: 'assets/images/fr_dileep.jpg',
+        note: 'Rogationists of the Heart of Jesus (RCJ) • Pastoral care & ministry'
+      },
+      {
+        name: 'Rev. Fr. Cyriac Manippadam',
+        years: 'Former Assistant Vicar',
+        photo: 'assets/images/fr_cyriac_manippadam.jpg',
+        note: 'Pastoral care, liturgical ministry, and parish fellowship'
+      },
+      {
+        name: 'Rev. Fr. Joseph Cheruvathoor',
+        years: 'Former Assistant Vicar',
+        photo: 'assets/images/vicar_avatar.svg',
+        note: 'Pastoral care, liturgical ministry, and parish fellowship'
+      },
+      {
+        name: 'Rev. Fr. Robin Arackaparambil RCJ',
+        years: 'Former Assistant Vicar',
+        photo: 'assets/images/fr_robin_arackathazhathu.jpg',
+        note: 'Rogationists of the Heart of Jesus (RCJ) • Pastoral care & ministry'
+      },
+      {
+        name: 'Rev. Fr. Sunny Koovackal',
+        years: 'Former Assistant Vicar',
+        photo: 'assets/images/fr_sunny_koovackal.jpg',
+        note: 'Pastoral care, liturgical ministry, and parish fellowship'
+      },
+      {
+        name: 'Rev. Fr. Jojo Kachapilly MS',
+        years: 'Former Assistant Vicar',
+        photo: 'assets/images/fr_jojo_kachapilly.jpg',
+        note: 'Missionaries of Our Lady of La Salette (MS) • Pastoral care & ministry'
+      },
+      {
+        name: 'Rev. Fr. Shaiju Attokkaran CMI',
+        years: '2019 – Present',
+        photo: 'assets/images/fr_shaiju_attokkaran.jpg',
+        note: "Carmelites of Mary Immaculate (CMI) • Leading St. Mary's Church, Chemmanakary"
+      }
+    ],
     allowEmpty: true,
     resetConfirmMessage: 'Clear all Assistant Vicar records?',
     tableBodyId: 'asstVicarsTableBody',
