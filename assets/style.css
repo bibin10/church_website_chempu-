@@ -2023,6 +2023,8 @@ img {
   height: 280px;
   cursor: pointer;
   box-shadow: var(--shadow-sm);
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
 }
 
 .gallery-item img {
@@ -2068,8 +2070,8 @@ img {
   display: none;
   position: fixed;
   inset: 0;
-  background: rgba(8, 17, 36, 0.96);
-  z-index: 1000;
+  background: #081124;
+  z-index: 9999;
   align-items: center;
   justify-content: center;
   padding: 2rem;
