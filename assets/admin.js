@@ -577,14 +577,6 @@ const DEFAULT_PIOUS_WINGS = [
     footer: 'Kerala Catholic Youth Movement'
   },
   {
-    icon: 'fa-fire',
-    tag: 'Youth Wing',
-    title: 'SCYM',
-    malayalam: 'Syro-Malabar Catholic Youth Movement (SCYM)',
-    desc: 'Dynamic youth apostolate dedicated to the preservation of liturgical traditions, apostolic fervor, and vibrant parish involvement.',
-    footer: 'Parish Catholic Youth Wing'
-  },
-  {
     icon: 'fa-female',
     tag: "Women's Guild",
     title: 'WOMENS WELFARE',

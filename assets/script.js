@@ -768,14 +768,6 @@ document.addEventListener('DOMContentLoaded', () => {
       footer: 'Kerala Catholic Youth Movement'
     },
     {
-      icon: 'fa-fire',
-      tag: 'Youth Wing',
-      title: 'SCYM',
-      malayalam: 'Syro-Malabar Catholic Youth Movement (SCYM)',
-      desc: 'Dynamic youth apostolate dedicated to the preservation of liturgical traditions, apostolic fervor, and vibrant parish involvement.',
-      footer: 'Parish Catholic Youth Wing'
-    },
-    {
       icon: 'fa-female',
       tag: "Women's Guild",
       title: 'WOMENS WELFARE',
@@ -973,7 +965,9 @@ document.addEventListener('DOMContentLoaded', () => {
       const saved = localStorage.getItem(WINGS_KEY);
       if (saved) {
         const parsed = JSON.parse(saved);
-        if (Array.isArray(parsed) && parsed.length > 0) items = parsed;
+        if (Array.isArray(parsed) && parsed.length > 0) {
+          items = parsed.filter(w => (w.title || '').trim().toUpperCase() !== 'SCYM');
+        }
       }
     } catch (e) {
       console.warn('Pious wings config error', e);
